@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital Media | Dominio Digital AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #3b82f6, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .ai-loader {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3b82f6;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 py-6 px-8 flex justify-between items-center bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="text-2xl font-black tracking-tighter italic text-gradient">NEXUS DIGITAL</div>
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-xs tracking-widest">
+            <a href="#mision" class="hover:text-blue-500 transition">ADN</a>
+            <a href="#ia-tools" class="hover:text-blue-500 transition text-blue-400 font-bold">Nexus AI ✨</a>
+            <a href="#servicios" class="hover:text-blue-500 transition">Estrategias</a>
+            <a href="#contacto" class="hover:text-blue-500 transition text-purple-400">Iniciar Conquista</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-4 pt-20">
+        <div class="hero-glow"></div>
+        <div class="mb-4 px-4 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-widest">
+            Impulsado por Inteligencia Artificial de Vanguardia
+        </div>
+        <h1 class="text-5xl md:text-8xl font-black text-center mb-6 leading-none tracking-tight">
+            EL FUTURO ES <br><span class="text-gradient uppercase">ALGORÍTMICO</span>
+        </h1>
+        <p class="max-w-2xl text-center text-gray-400 text-lg md:text-xl mb-10 leading-relaxed italic">
+            "Dominamos el ecosistema digital mediante estrategias disruptivas que pulverizan la competencia."
+        </p>
+        <div class="flex space-x-4">
+            <a href="#ia-tools" class="btn-primary px-8 py-4 rounded-full font-bold uppercase tracking-wide text-sm">Probar Nexus AI ✨</a>
+            <a href="#contacto" class="border border-white/20 px-8 py-4 rounded-full font-bold uppercase tracking-wide text-sm hover:bg-white/5 transition">Hablemos</a>
+        </div>
+    </section>
+
+    <!-- NEXUS AI TOOLS SECTION -->
+    <section id="ia-tools" class="py-24 px-8 bg-gradient-to-b from-transparent via-blue-900/5 to-transparent">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 uppercase italic text-gradient">Arsenal de Inteligencia ✨</h2>
+                <p class="text-gray-400">Experimenta el poder de nuestra tecnología propietaria integrada con Gemini.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Herramienta 1: Optimizador de Mensajes -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col h-full">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-blue-600/20 p-3 rounded-lg"><i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i></div>
+                        <h3 class="text-xl font-bold uppercase tracking-tight">Optimizador de Impacto ✨</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-6 italic">Convierte un texto genérico en una declaración de dominio absoluto.</p>
+                    <textarea id="copyInput" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none transition text-sm mb-4 flex-grow" placeholder="Escribe un mensaje de venta aburrido aquí..."></textarea>
+                    <button onclick="optimizeCopy()" id="optimizeBtn" class="btn-primary w-full py-3 rounded-xl font-bold uppercase text-xs tracking-widest">
+                        <span>Optimizar con Nexus AI ✨</span>
+                    </button>
+                    <div id="copyResult" class="mt-4 p-4 rounded-xl bg-blue-500/5 border border-blue-500/20 text-gray-300 text-sm hidden italic"></div>
+                </div>
+
+                <!-- Herramienta 2: Analizador de Mercado -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col h-full">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-purple-600/20 p-3 rounded-lg"><i class="fa-solid fa-microchip text-purple-400"></i></div>
+                        <h3 class="text-xl font-bold uppercase tracking-tight">Generador de Estrategia ✨</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-6 italic">Describe tu nicho y te daremos una ruta de ataque inmediata.</p>
+                    <input id="nicheInput" type="text" class="w-full bg-black/40 border border-white/10 p-4 rounded-xl focus:border-purple-500 outline-none transition text-sm mb-4" placeholder="Ej: Venta de software B2B, Moda sustentable...">
+                    <button onclick="generateStrategy()" id="strategyBtn" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 py-3 rounded-xl font-bold uppercase text-xs tracking-widest hover:opacity-90 transition">
+                        <span>Diseñar Plan de Ataque ✨</span>
+                    </button>
+                    <div id="strategyResult" class="mt-4 p-4 rounded-xl bg-purple-500/5 border border-purple-500/20 text-gray-300 text-sm hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión / Visión -->
+    <section id="mision" class="py-24 px-8 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <h2 class="text-4xl font-black mb-6 italic uppercase">Conquistamos Audiencias</h2>
+            <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                Nuestra misión es pulverizar la competencia mediante el uso de activos de alto rendimiento. En Nexus Digital Media, el estatus quo no es una opción.
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><i class="fa-solid fa-check text-blue-400"></i></div>
+                    <span class="font-bold uppercase tracking-widest text-xs">Estrategias Disruptivas</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><i class="fa-solid fa-check text-purple-400"></i></div>
+                    <span class="font-bold uppercase tracking-widest text-xs">Tecnología Mediática</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card p-1 rounded-3xl">
+             <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Tecnología AI" class="w-full rounded-[1.4rem] grayscale hover:grayscale-0 transition duration-1000">
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-24 px-8 bg-black">
+        <div class="max-w-4xl mx-auto glass-card p-12 rounded-3xl text-center">
+            <h2 class="text-4xl font-black mb-6 uppercase">¿Listo para el Dominio?</h2>
+            <p class="text-gray-500 mb-10 uppercase tracking-widest text-xs">No aceptamos a todos los socios. Solo a los más influyentes.</p>
+            <form class="grid md:grid-cols-2 gap-4 text-left">
+                <input type="text" placeholder="Tu Nombre" class="bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none">
+                <input type="email" placeholder="Email Corporativo" class="bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none">
+                <button class="md:col-span-2 btn-primary py-4 rounded-xl font-bold uppercase tracking-widest">Iniciar Protocolo</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-gray-600 text-xs uppercase tracking-widest">
+        Nexus Digital Media © 2025 | Estableciendo el Estándar de Oro
+    </footer>
+
+    <script>
+        const apiKey = ""; // API Key automática por el entorno
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { 
+                    parts: [{ text: "Eres el consultor de IA de 'Nexus Digital Media'. Tu tono es extremadamente profesional, audaz, disruptivo y centrado en resultados de alto impacto. Usas lenguaje de marketing moderno y términos como 'dominio', 'conquista', 'pulverizar' y 'ROI'. Responde en español de forma concisa pero potente." }]
+                }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (e) {
+                    if (i === 4) throw e;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function optimizeCopy() {
+            const input = document.getElementById('copyInput');
+            const resultDiv = document.getElementById('copyResult');
+            const btn = document.getElementById('optimizeBtn');
+            const originalText = btn.innerHTML;
+
+            if (!input.value.trim()) return;
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="ai-loader"></span> Analizando...`;
+            resultDiv.classList.add('hidden');
+
+            try {
+                const prompt = `Reescribe este texto de marketing para que sea agresivo, disruptivo y orientado a la conquista digital de Nexus Digital Media: "${input.value}"`;
+                const result = await callGemini(prompt);
+                resultDiv.innerHTML = `<strong>Propuesta Nexus ✨:</strong><br>${result}`;
+                resultDiv.classList.remove('hidden');
+            } catch (e) {
+                resultDiv.innerHTML = "Error de conexión con la matriz digital. Intente de nuevo.";
+                resultDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function generateStrategy() {
+            const input = document.getElementById('nicheInput');
+            const resultDiv = document.getElementById('strategyResult');
+            const btn = document.getElementById('strategyBtn');
+            const originalText = btn.innerHTML;
+
+            if (!input.value.trim()) return;
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="ai-loader"></span> Calculando Ruta...`;
+            resultDiv.classList.add('hidden');
+
+            try {
+                const prompt = `Diseña una breve estrategia de 3 pasos para dominar el nicho de "${input.value}" usando marketing disruptivo y tecnología mediática. Sé muy directo.`;
+                const result = await callGemini(prompt);
+                resultDiv.innerHTML = `<strong>Ruta de Ataque ✨:</strong><br>${result.replace(/\n/g, '<br>')}`;
+                resultDiv.classList.remove('hidden');
+            } catch (e) {
+                resultDiv.innerHTML = "Fallo en el sistema de inteligencia. Reintentando protocolo...";
+                resultDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+    </script>
+</body>
+</html>
